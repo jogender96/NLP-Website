@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NER</title>
+</head>
+
+<body>
+    <form action='/perform_ner' method="post">
+        <label>Type text here</label><br>
+        <textarea name='ner_text'></textarea><br><br>
+        <input type="submit" value="result ner">
+    </form>
+
+    {%if res%}
+    {% for i in res['entities'] %}
+        <p>• {{i['name']}} ({{i['category']}})</p> 
+    {% endfor %}   
+    {% endif %}
+</body>
+
+</html>

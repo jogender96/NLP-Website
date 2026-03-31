@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abuse Detection</title>
+</head>
+
+<body>
+    <h2>Abuse Detection</h2>
+    <!-- Form: user types text and submits it to Flask for abuse detection -->
+    <form action='/perform_abuse' method="post">
+        <label>Type text here to check for abusive language</label><br>
+        <textarea name='abuse_text' rows="5" cols="50"></textarea><br><br>
+        <input type="submit" value="Check for Abuse">
+    </form>
+
+    <!-- Display abuse detection results if available -->
+    {% if res %}
+    <hr>
+    <h3>Results:</h3>
+
+    {% if res['is_abusive'] %}
+        <p style="color:red"><strong>⚠ Abusive content detected!</strong></p>
+    {% else %}
+        <p style="color:green"><strong>✅ No abusive content detected.</strong></p>
+    {% endif %}
+
+    <p><strong>Severity:</strong> {{res['severity']}}</p>
+    <p><strong>Polarity Score:</strong> {{res['polarity']}}</p>
+
+    {% if res['flagged_words'] %}
+    <p><strong>Flagged words:</strong></p>
+    <ul>
+        {% for word in res['flagged_words'] %}
+            <li style="color:red">{{word}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% endif %}
+
+    <br>
+    <a href="/profile">← Back to Profile</a>
+</body>
+
+</html>
